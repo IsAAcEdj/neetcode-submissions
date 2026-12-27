@@ -1,0 +1,19 @@
+from collections import defaultdict
+class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        l = 0
+        r = 0
+        res = 0
+        sub = defaultdict(int)
+        cur = 0
+        while(r < len(s)):
+            sub[s[r]] += 1
+            while(sum(sub.values()) - max(sub.values()) > k):
+                cur -= 1
+                sub[s[l]] -= 1
+                l += 1
+            r += 1
+            cur += 1
+            if cur > res:
+                res = cur
+        return res
